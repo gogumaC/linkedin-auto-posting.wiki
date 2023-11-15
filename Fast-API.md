@@ -78,6 +78,32 @@ async def read_user(id:str): ...
 
 ## 쿼리 매개변수
 
+### 쿼리
+- ? 후에 나오는거
+- &로 구분
+- 키-값 형태
+- optional
+- defalut가능
+- 특정 순서로 선언할 필요없고 쿼리는 이름으로 감지함
+
+```python
+#쿼리q - 선택적인 매개변수(default=None), 기본값 선언 안하면 필수로 지정됨
+...
+async def read_item(item_id:str, q: Union[str,None]=None): 
+
+#Union : 안써도 되기는한데 디버깅하는데 도움됨
+
+#쿼리 매개변수 형변환 - short:bool로 만약 1이나 대충 비스무리한거 들어와도 true로 변환 해줌
+...
+async def read_item(item_id: str, q: Union[str, None] = None, short: bool = False):
+
+
+```
+
+
+
+
+
 
 
 
